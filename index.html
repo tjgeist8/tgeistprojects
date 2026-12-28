@@ -1,0 +1,431 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio</title>
+
+<style>
+:root {
+  --bg: #f7f8fa;
+  --card: #ffffff;
+  --text: #202631;
+  --muted: #687386;
+  --accent: #526c9c;
+  --border: #e5e8ee;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+header {
+  max-width: 1000px;
+  margin: auto;
+  padding: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 25px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 16px;
+  background: var(--accent);
+  color: white;
+}
+
+button:hover { opacity: .85; }
+
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 45px 0 65px;
+}
+
+.profile-photo {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #e2e6ed;
+}
+
+.hero h1 {
+  font-size: 38px;
+  margin: 0;
+}
+
+.hero p { color: var(--muted); }
+
+h2 {
+  font-size: 25px;
+  margin-bottom: 20px;
+}
+
+.current-project {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+  margin-bottom: 55px;
+}
+
+.current-project p,
+.project-card p {
+  color: var(--muted);
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.project-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  transition: transform .2s;
+}
+
+.project-card:hover { transform: translateY(-3px); }
+
+.project-card h3 { margin-top: 0; }
+
+.project-card h3 a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.project-card h3 a:hover { color: var(--accent); }
+
+.github {
+  color: var(--accent);
+  font-size: 14px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.detail {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  margin-top: 25px;
+}
+
+.detail a { color: var(--accent); }
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 50px 20px;
+  font-size: 14px;
+}
+
+.hidden { display: none; }
+
+@media (max-width: 700px) {
+  .hero { flex-direction: column; text-align: center; }
+  .project-grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 30px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="#" onclick="showHome()">MY PORTFOLIO</a>
+  <button onclick="editPortfolio()">Edit Portfolio</button>
+</header>
+
+<main class="container">
+
+  <!-- HOME PAGE -->
+  <div id="home">
+
+    <section class="hero">
+      <img id="photo" class="profile-photo" src=""
+           alt="Profile photo">
+
+      <div>
+        <h1 id="name">Your Name</h1>
+        <p id="title">Your Title / Area of Study</p>
+        <p id="bio">Welcome to my portfolio! Here you can write
+        a short introduction about yourself, your interests,
+        and the work you enjoy doing.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>My Current Project</h2>
+      <div class="current-project">
+        <h3 id="currentTitle">Current Project Name</h3>
+        <p id="currentDescription">
+          Describe what you're currently working on.
+        </p>
+        <a id="currentGithub" class="github"
+           href="#" target="_blank" rel="noopener noreferrer">
+          View on GitHub →
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <h2>My Projects</h2>
+        <button onclick="addProject()">+ Add Project</button>
+      </div>
+      <div id="projectGrid" class="project-grid"></div>
+    </section>
+
+  </div>
+
+  <!-- INDIVIDUAL PROJECT PAGE -->
+  <div id="projectPage" class="hidden">
+    <button onclick="showHome()">← Back to Projects</button>
+    <div class="detail">
+      <h1 id="detailTitle"></h1>
+      <p id="detailDescription"></p>
+      <p id="detailLong"></p>
+      <a id="detailGithub" href="#" target="_blank"
+         rel="noopener noreferrer">View GitHub Repository →</a>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <p>© <span id="year"></span> <span id="footerName">Your Name</span>.
+  Built with care.</p>
+</footer>
+
+<script>
+// --------------------------------
+// PORTFOLIO INFORMATION
+// --------------------------------
+
+const defaultData = {
+  name: "Your Name",
+  title: "Student | Developer | Creator",
+  bio: "Write a little about yourself here. Talk about your background, interests, skills, and what you enjoy creating.",
+  photo: "",
+  currentTitle: "My Latest Project",
+  currentDescription: "Describe your current project here.",
+  currentGithub: "",
+  projects: [
+    {
+      id: 1,
+      title: "Example Project",
+      description: "A short description of this project.",
+      details: "Write more about this project, the technologies you used, the problems you solved, and what you learned.",
+      github: ""
+    },
+    {
+      id: 2,
+      title: "Another Project",
+      description: "Another short project description.",
+      details: "Add additional information about this project here.",
+      github: ""
+    }
+  ]
+};
+
+let data;
+try {
+  data = JSON.parse(localStorage.getItem("myPortfolio")) || defaultData;
+} catch {
+  data = defaultData;
+}
+
+// --------------------------------
+// SAVE AND DISPLAY
+// --------------------------------
+
+function save() {
+  localStorage.setItem("myPortfolio", JSON.stringify(data));
+  render();
+}
+
+function safeLink(url) {
+  try {
+    const parsed = new URL(url);
+    return ["http:", "https:"].includes(parsed.protocol)
+      ? parsed.href : "";
+  } catch {
+    return "";
+  }
+}
+
+function render() {
+  document.getElementById("name").textContent = data.name;
+  document.getElementById("title").textContent = data.title;
+  document.getElementById("bio").textContent = data.bio;
+
+  const photo = document.getElementById("photo");
+  photo.src = safeLink(data.photo) || "";
+  photo.style.display = data.photo ? "block" : "none";
+
+  document.getElementById("currentTitle").textContent =
+    data.currentTitle;
+  document.getElementById("currentDescription").textContent =
+    data.currentDescription;
+
+  const currentLink = document.getElementById("currentGithub");
+  currentLink.href = safeLink(data.currentGithub) || "#";
+  currentLink.style.display = safeLink(data.currentGithub)
+    ? "inline" : "none";
+
+  document.getElementById("footerName").textContent = data.name;
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+  const grid = document.getElementById("projectGrid");
+  grid.innerHTML = "";
+
+  data.projects.forEach(project => {
+    const card = document.createElement("article");
+    card.className = "project-card";
+
+    const heading = document.createElement("h3");
+    const titleLink = document.createElement("a");
+    titleLink.href = "#project-" + project.id;
+    titleLink.textContent = project.title;
+    titleLink.addEventListener("click", () => showProject(project.id));
+    heading.appendChild(titleLink);
+
+    const description = document.createElement("p");
+    description.textContent = project.description;
+
+    card.append(heading, description);
+
+    if (safeLink(project.github)) {
+      const github = document.createElement("a");
+      github.className = "github";
+      github.href = safeLink(project.github);
+      github.target = "_blank";
+      github.rel = "noopener noreferrer";
+      github.textContent = "GitHub →";
+      card.appendChild(github);
+    }
+
+    grid.appendChild(card);
+  });
+}
+
+// --------------------------------
+// EDIT PORTFOLIO
+// --------------------------------
+
+function editPortfolio() {
+  data.name = prompt("Your name:", data.name) ?? data.name;
+  data.title = prompt("Your title:", data.title) ?? data.title;
+  data.bio = prompt("Short introduction:", data.bio) ?? data.bio;
+  data.photo = prompt("Profile photo URL:", data.photo) ?? data.photo;
+
+  data.currentTitle = prompt(
+    "Current project title:", data.currentTitle
+  ) ?? data.currentTitle;
+
+  data.currentDescription = prompt(
+    "Current project description:", data.currentDescription
+  ) ?? data.currentDescription;
+
+  data.currentGithub = prompt(
+    "Current project GitHub URL:", data.currentGithub
+  ) ?? data.currentGithub;
+
+  save();
+}
+
+// --------------------------------
+// ADD AND EDIT PROJECTS
+// --------------------------------
+
+function addProject() {
+  const title = prompt("Project title:");
+  if (!title) return;
+
+  const description = prompt("Short description:") || "";
+  const details = prompt("Full project description:") || "";
+  const github = prompt("GitHub URL:") || "";
+
+  data.projects.push({
+    id: Date.now(),
+    title,
+    description,
+    details,
+    github
+  });
+
+  save();
+}
+
+// --------------------------------
+// INDIVIDUAL PROJECT PAGES
+// --------------------------------
+
+function showProject(id) {
+  const project = data.projects.find(p => p.id === id);
+  if (!project) return;
+
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("projectPage").classList.remove("hidden");
+
+  document.getElementById("detailTitle").textContent =
+    project.title;
+  document.getElementById("detailDescription").textContent =
+    project.description;
+  document.getElementById("detailLong").textContent =
+    project.details;
+
+  const link = document.getElementById("detailGithub");
+  link.href = safeLink(project.github) || "#";
+  link.style.display = safeLink(project.github)
+    ? "inline" : "none";
+
+  history.replaceState(null, "", "#project-" + id);
+}
+
+function showHome() {
+  document.getElementById("home").classList.remove("hidden");
+  document.getElementById("projectPage").classList.add("hidden");
+  history.replaceState(null, "", location.pathname);
+}
+
+render();
+</script>
+
+</body>
+</html>
